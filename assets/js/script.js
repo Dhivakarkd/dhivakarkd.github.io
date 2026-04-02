@@ -3,20 +3,37 @@
 // Interactive JavaScript
 // ===================================
 
+// ===== Utilities =====
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
 // ===== Matrix Rain Effect =====
 class MatrixRain {
     constructor() {
         this.canvas = document.getElementById('matrix-canvas');
         this.ctx = this.canvas.getContext('2d');
         this.chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-        this.fontSize = 14;
         this.columns = 0;
         this.drops = [];
-        
+        this.animationId = null;
+
         this.init();
         this.animate();
-        
-        window.addEventListener('resize', () => this.init());
+
+        window.addEventListener('resize', debounce(() => this.init(), 150));
+    }
+
+    get fontSize() {
+        return Math.max(10, Math.floor(window.innerWidth / 100));
     }
     
     init() {
@@ -47,7 +64,14 @@ class MatrixRain {
             this.drops[i]++;
         }
         
-        requestAnimationFrame(() => this.animate());
+        this.animationId = requestAnimationFrame(() => this.animate());
+    }
+
+    stop() {
+        if (this.animationId) {
+            cancelAnimationFrame(this.animationId);
+            this.animationId = null;
+        }
     }
 }
 
@@ -63,18 +87,10 @@ class Navigation {
     }
     
     init() {
-        // Scroll effect
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                this.navbar.classList.add('scrolled');
-            } else {
-                this.navbar.classList.remove('scrolled');
-            }
-        });
-        
         // Mobile menu toggle
         this.mobileToggle.addEventListener('click', () => {
-            this.navMenu.classList.toggle('active');
+            const isOpen = this.navMenu.classList.toggle('active');
+            this.mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             this.animateToggle();
         });
         
@@ -82,6 +98,7 @@ class Navigation {
         this.navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 this.navMenu.classList.remove('active');
+                this.mobileToggle.setAttribute('aria-expanded', 'false');
                 this.resetToggle();
             });
         });
@@ -94,7 +111,8 @@ class Navigation {
                 const targetSection = document.querySelector(targetId);
                 
                 if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 80;
+                    const navHeight = this.navbar.offsetHeight;
+                    const offsetTop = targetSection.offsetTop - navHeight;
                     window.scrollTo({
                         top: offsetTop,
                         behavior: 'smooth'
@@ -182,13 +200,18 @@ class SkillProgressAnimation {
     }
     
     init() {
+        // Read target width from data-width attribute, falling back to inline style
+        this.skillBars.forEach(bar => {
+            const targetWidth = bar.dataset.width || bar.style.width;
+            bar.dataset.width = targetWidth;
+            bar.style.width = '0';
+        });
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const width = entry.target.style.width;
-                    entry.target.style.width = '0';
                     setTimeout(() => {
-                        entry.target.style.width = width;
+                        entry.target.style.width = entry.target.dataset.width;
                     }, 100);
                     observer.unobserve(entry.target);
                 }
@@ -196,7 +219,7 @@ class SkillProgressAnimation {
         }, {
             threshold: 0.5
         });
-        
+
         this.skillBars.forEach(bar => {
             observer.observe(bar);
         });
@@ -314,87 +337,96 @@ class StatsCounter {
 
 // ===== Initialize Everything =====
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Matrix Rain
-    new MatrixRain();
-    
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Initialize Matrix Rain (skip if user prefers reduced motion)
+    if (!prefersReducedMotion) {
+        new MatrixRain();
+    }
+
     // Initialize Navigation
     new Navigation();
-    
-    // Initialize Typing Animation
+
+    // Initialize Typing Animation (skip if user prefers reduced motion)
     const roleText = document.getElementById('roleText');
     if (roleText) {
         const text = roleText.textContent;
-        roleText.textContent = '';
-        setTimeout(() => {
-            new TypingAnimation(roleText, text, 80);
-        }, 1500);
+        if (!prefersReducedMotion) {
+            roleText.textContent = '';
+            setTimeout(() => {
+                new TypingAnimation(roleText, text, 80);
+            }, 1500);
+        }
     }
-    
+
     // Initialize Scroll Animations
     new ScrollAnimations();
-    
+
     // Initialize Skill Progress Animation
     new SkillProgressAnimation();
-    
+
     // Initialize Particle Cursor (optional - can be disabled for performance)
     // new ParticleCursor();
-    
+
     // Initialize Stats Counter
     new StatsCounter();
-    
-    // Add active link highlighting
+
+    // Consolidated scroll handler (navbar state + active link + back-to-top)
+    const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-    
-    window.addEventListener('scroll', () => {
+    const backToTop = document.getElementById('backToTop');
+
+    const onScroll = debounce(() => {
+        const scrollY = window.scrollY;
+
+        // Navbar shadow
+        navbar.classList.toggle('scrolled', scrollY > 50);
+
+        // Back to top visibility
+        if (backToTop) {
+            backToTop.classList.toggle('visible', scrollY > 400);
+        }
+
+        // Active nav link
         let current = '';
-        
         sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= sectionTop - 100) {
+            if (scrollY >= section.offsetTop - 100) {
                 current = section.getAttribute('id');
             }
         });
-        
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
-    });
-});
+    }, 50);
 
-// ===== Easter Egg: Konami Code =====
-let konamiCode = [];
-const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-document.addEventListener('keydown', (e) => {
-    konamiCode.push(e.key);
-    konamiCode = konamiCode.slice(-10);
-    
-    if (konamiCode.join('') === konamiSequence.join('')) {
-        document.body.style.animation = 'rainbow 2s infinite';
-        setTimeout(() => {
-            document.body.style.animation = '';
-        }, 5000);
+    // Back to top click
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
     }
 });
 
-// ===== Performance Optimization =====
-// Debounce function for scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
+// ===== Easter Egg: Konami Code =====
+;(function initKonamiCode() {
+    const konamiSequenceStr = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'].join('');
+    let konamiBuffer = [];
+
+    document.addEventListener('keydown', (e) => {
+        konamiBuffer.push(e.key);
+        konamiBuffer = konamiBuffer.slice(-10);
+
+        if (konamiBuffer.join('') === konamiSequenceStr) {
+            document.body.classList.add('konami-active');
+            setTimeout(() => {
+                document.body.classList.remove('konami-active');
+            }, 5000);
+        }
+    });
+}());
 
 // ===== Accessibility Enhancements =====
 // Add keyboard navigation support
