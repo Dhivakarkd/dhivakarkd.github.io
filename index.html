@@ -16,10 +16,39 @@
     <meta property="og:description"
         content="Java Backend Developer specializing in AWS, Spring Boot, Kafka & Microservices">
     <meta property="og:url" content="https://dhivakarkd.github.io">
+    <meta property="og:image" content="https://dhivakarkd.github.io/favicon.png">
+    <meta property="og:image:alt" content="Dhivakar R M - Cloud-Native Backend Engineer">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dhivakar R M - Cloud-Native Backend Engineer">
+    <meta name="twitter:description" content="Java Backend Developer specializing in AWS, Spring Boot, Kafka & Microservices">
+    <meta name="twitter:image" content="https://dhivakarkd.github.io/favicon.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://dhivakarkd.github.io">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dhivakar R M",
+      "url": "https://dhivakarkd.github.io",
+      "jobTitle": "Cloud-Native Backend Engineer",
+      "description": "Java Backend Developer with 5.5+ years of experience specializing in AWS, Spring Boot, Kafka and Microservices",
+      "email": "dhivakar084@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/dhivakar-rm",
+        "https://github.com/dhivakarkd"
+      ],
+      "knowsAbout": ["Java", "Spring Boot", "AWS", "Apache Kafka", "Microservices", "Docker", "PostgreSQL"]
+    }
+    </script>
 
     <title>Dhivakar R M - Cloud-Native Backend Engineer</title>
 
@@ -31,17 +60,20 @@
         rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
+    <!-- Skip to main content (keyboard accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">
+            <a href="#" class="logo" aria-label="Dhivakar R M - Home">
                 <span class="bracket">&lt;</span>
                 <span class="logo-text">dhivakar</span>
                 <span class="bracket">/&gt;</span>
@@ -53,7 +85,7 @@
                 <li><a href="#experience" class="nav-link">experience()</a></li>
                 <li><a href="#contact" class="nav-link">contact()</a></li>
             </ul>
-            <button class="mobile-toggle" id="mobileToggle">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -62,7 +94,9 @@
     </nav>
 
     <!-- Canvas Background -->
-    <canvas id="matrix-canvas"></canvas>
+    <canvas id="matrix-canvas" role="presentation" aria-hidden="true"></canvas>
+
+    <main id="main-content">
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -85,7 +119,7 @@
                         <span class="prompt">$</span>
                         <span class="command">cat role.txt</span>
                     </p>
-                    <p class="terminal-output typing-animation" id="roleText">Cloud-Native Backend Engineer</p>
+                    <p class="terminal-output typing-animation" id="roleText" aria-live="polite">Cloud-Native Backend Engineer</p>
 
                     <p class="terminal-line">
                         <span class="prompt">$</span>
@@ -109,10 +143,10 @@
 
             <div class="hero-cta">
                 <a href="#projects" class="cta-button primary">
-                    <i class="fas fa-code"></i> View Projects
+                    <i class="fas fa-code" aria-hidden="true"></i> View Projects
                 </a>
                 <a href="#contact" class="cta-button secondary">
-                    <i class="fas fa-envelope"></i> Get In Touch
+                    <i class="fas fa-envelope" aria-hidden="true"></i> Get In Touch
                 </a>
             </div>
         </div>
@@ -149,7 +183,7 @@
                     </p>
 
                     <p class="highlight-box">
-                        <i class="fas fa-running"></i>
+                        <i class="fas fa-running" aria-hidden="true"></i>
                         When I'm not coding, you'll find me running half marathons (targeting sub-2:45 at Chennai
                         Rolling Run!)
                         or exploring new technologies.
@@ -188,7 +222,7 @@
             <div class="skills-grid">
                 <!-- Backend -->
                 <div class="skill-category">
-                    <h3><i class="fas fa-server"></i> Backend & Core</h3>
+                    <h3><i class="fas fa-server" aria-hidden="true"></i> Backend & Core</h3>
                     <div class="skill-items">
                         <div class="skill-item">
                             <div class="skill-header">
@@ -196,7 +230,7 @@
                                 <span class="skill-level">Expert</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
+                                <div class="skill-progress" data-width="90%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -205,7 +239,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
+                                <div class="skill-progress" data-width="85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -214,7 +248,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
+                                <div class="skill-progress" data-width="80%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -223,7 +257,7 @@
                                 <span class="skill-level">Expert</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
+                                <div class="skill-progress" data-width="90%"></div>
                             </div>
                         </div>
                     </div>
@@ -231,7 +265,7 @@
 
                 <!-- Cloud & DevOps -->
                 <div class="skill-category">
-                    <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+                    <h3><i class="fas fa-cloud" aria-hidden="true"></i> Cloud & DevOps</h3>
                     <div class="skill-items">
                         <div class="skill-item">
                             <div class="skill-header">
@@ -239,7 +273,7 @@
                                 <span class="skill-level">Intermediate</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
+                                <div class="skill-progress" data-width="75%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -248,7 +282,7 @@
                                 <span class="skill-level">Intermediate</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 70%"></div>
+                                <div class="skill-progress" data-width="70%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -257,7 +291,7 @@
                                 <span class="skill-level">Intermediate</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 65%"></div>
+                                <div class="skill-progress" data-width="65%"></div>
                             </div>
                         </div>
                     </div>
@@ -265,7 +299,7 @@
 
                 <!-- Data & Messaging -->
                 <div class="skill-category">
-                    <h3><i class="fas fa-database"></i> Data & Messaging</h3>
+                    <h3><i class="fas fa-database" aria-hidden="true"></i> Data & Messaging</h3>
                     <div class="skill-items">
                         <div class="skill-item">
                             <div class="skill-header">
@@ -273,7 +307,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
+                                <div class="skill-progress" data-width="80%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -282,7 +316,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
+                                <div class="skill-progress" data-width="85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -291,7 +325,7 @@
                                 <span class="skill-level">Intermediate</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 70%"></div>
+                                <div class="skill-progress" data-width="70%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -300,7 +334,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
+                                <div class="skill-progress" data-width="80%"></div>
                             </div>
                         </div>
                     </div>
@@ -308,7 +342,7 @@
 
                 <!-- Tools & Others -->
                 <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools & Others</h3>
+                    <h3><i class="fas fa-tools" aria-hidden="true"></i> Tools & Others</h3>
                     <div class="skill-items">
                         <div class="skill-item">
                             <div class="skill-header">
@@ -316,7 +350,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
+                                <div class="skill-progress" data-width="85%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -325,7 +359,7 @@
                                 <span class="skill-level">Intermediate</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
+                                <div class="skill-progress" data-width="75%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
@@ -334,7 +368,7 @@
                                 <span class="skill-level">Advanced</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
+                                <div class="skill-progress" data-width="80%"></div>
                             </div>
                         </div>
                     </div>
@@ -354,7 +388,7 @@
                 <!-- Project 1: AWS S3 Integration -->
                 <div class="project-card">
                     <div class="project-icon">
-                        <i class="fab fa-aws"></i>
+                        <i class="fab fa-aws" aria-hidden="true"></i>
                     </div>
                     <h3 class="project-title">AWS S3 Cloud Integration</h3>
                     <p class="project-description">
@@ -370,15 +404,15 @@
                     </div>
                     <div class="project-highlights">
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Secure file management</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Cloud-native architecture</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Scalable solution</span>
                         </div>
                     </div>
@@ -387,7 +421,7 @@
                 <!-- Project 2: Kafka Event Processing -->
                 <div class="project-card">
                     <div class="project-icon">
-                        <i class="fas fa-stream"></i>
+                        <i class="fas fa-stream" aria-hidden="true"></i>
                     </div>
                     <h3 class="project-title">Real-Time Event Processing Pipeline</h3>
                     <p class="project-description">
@@ -404,15 +438,15 @@
                     </div>
                     <div class="project-highlights">
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Real-time processing</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Event-driven architecture</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>High throughput</span>
                         </div>
                     </div>
@@ -421,7 +455,7 @@
                 <!-- Project 3: Enterprise Data Validation -->
                 <div class="project-card">
                     <div class="project-icon">
-                        <i class="fas fa-check-double"></i>
+                        <i class="fas fa-check-double" aria-hidden="true"></i>
                     </div>
                     <h3 class="project-title">Enterprise Data Validation System</h3>
                     <p class="project-description">
@@ -437,15 +471,15 @@
                     </div>
                     <div class="project-highlights">
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Data quality assurance</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Batch processing</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Error reporting</span>
                         </div>
                     </div>
@@ -454,7 +488,7 @@
                 <!-- Project 4: Microservices Architecture -->
                 <div class="project-card">
                     <div class="project-icon">
-                        <i class="fas fa-cubes"></i>
+                        <i class="fas fa-cubes" aria-hidden="true"></i>
                     </div>
                     <h3 class="project-title">Microservices Architecture Design</h3>
                     <p class="project-description">
@@ -470,15 +504,15 @@
                     </div>
                     <div class="project-highlights">
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Service decomposition</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Containerization</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
                             <span>Scalable design</span>
                         </div>
                     </div>
@@ -582,7 +616,7 @@
                 <div class="contact-links">
                     <a href="mailto:dhivakar084@gmail.com" class="contact-card">
                         <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
                         </div>
                         <div class="contact-info">
                             <h4>Email</h4>
@@ -590,9 +624,9 @@
                         </div>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/dhivakar-rm" target="_blank" class="contact-card">
+                    <a href="https://www.linkedin.com/in/dhivakar-rm" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
                         </div>
                         <div class="contact-info">
                             <h4>LinkedIn</h4>
@@ -600,9 +634,9 @@
                         </div>
                     </a>
 
-                    <a href="https://github.com/dhivakarkd" target="_blank" class="contact-card">
+                    <a href="https://github.com/dhivakarkd" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-icon">
-                            <i class="fab fa-github"></i>
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </div>
                         <div class="contact-info">
                             <h4>GitHub</h4>
@@ -613,16 +647,23 @@
 
                 <div class="cta-section">
                     <a href="mailto:dhivakar084@gmail.com" class="cta-button primary large">
-                        <i class="fas fa-paper-plane"></i> Send Message
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
                     </a>
-                    <a href="https://www.linkedin.com/in/dhivakar-rm" target="_blank"
+                    <a href="https://www.linkedin.com/in/dhivakar-rm" target="_blank" rel="noopener noreferrer"
                         class="cta-button secondary large">
-                        <i class="fab fa-linkedin"></i> Connect on LinkedIn
+                        <i class="fab fa-linkedin" aria-hidden="true"></i> Connect on LinkedIn
                     </a>
                 </div>
             </div>
         </div>
     </section>
+
+    </main><!-- end #main-content -->
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
 
     <!-- Footer -->
     <footer class="footer">
@@ -630,7 +671,7 @@
             <div class="footer-content">
                 <p class="footer-text">
                     <span class="bracket">&lt;</span>
-                    Built with <i class="fas fa-heart"></i> by Dhivakar R M
+                    Built with <i class="fas fa-heart" aria-hidden="true"></i> by Dhivakar R M
                     <span class="bracket">/&gt;</span>
                 </p>
                 <p class="footer-copyright">© 2026 All rights reserved</p>
@@ -639,7 +680,7 @@
     </footer>
 
     <!-- Custom JavaScript -->
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js" defer></script>
 </body>
 
 </html>
